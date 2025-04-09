@@ -658,6 +658,19 @@
                     }
                 ]
             }
+        },
+        "messageLimit": {
+            "enabled": false,
+            "quietPrompts": false,
+            "limit": 10
+        },
+        "injectManager": {
+            "enabled": true,
+            "showIfEmpty": false,
+            "positionClass": "topLeft",
+            "zIndexClass": "abovePanels",
+            "sizeClass": "normal",
+            "parentSelector": "#chat"
         }
     },
     "tags": [
