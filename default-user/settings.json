@@ -2,12 +2,13 @@
     "firstRun": false,
     "currentVersion": "1.12.11",
     "username": "NullUser",
+    "active_character": "Amy.png",
     "api_server": "http://127.0.0.1:5000/api",
     "preset_settings": "RecoveredRuins",
     "user_avatar": "user-default.png",
     "amount_gen": 350,
     "max_context": 8192,
-    "main_api": "koboldhorde",
+    "main_api": "openai",
     "world_info_settings": {
         "world_info": {
             "globalSelect": []
@@ -257,7 +258,7 @@
         "world_import_dialog": true,
         "enable_auto_select_input": false,
         "enable_md_hotkeys": false,
-        "tag_import_setting": 1,
+        "tag_import_setting": 3,
         "disable_group_trimming": false,
         "single_line": false,
         "instruct": {
@@ -426,7 +427,11 @@
         "note": {
             "default": "",
             "chara": [],
-            "wiAddition": []
+            "wiAddition": [],
+            "defaultPosition": 1,
+            "defaultDepth": 4,
+            "defaultInterval": 1,
+            "defaultRole": 0
         },
         "caption": {
             "refine_mode": false,
@@ -671,6 +676,49 @@
             "zIndexClass": "abovePanels",
             "sizeClass": "normal",
             "parentSelector": "#chat"
+        },
+        "idle": {
+            "enabled": false,
+            "timer": 120,
+            "prompts": [
+                "*stands silently, looking deep in thought*",
+                "*pauses, eyes wandering over the surroundings*",
+                "*hesitates, appearing lost for a moment*",
+                "*takes a deep breath, collecting their thoughts*",
+                "*gazes into the distance, seemingly distracted*",
+                "*remains still, absorbing the ambiance*",
+                "*lingers in silence, a contemplative look on their face*",
+                "*stops, fingers brushing against an old memory*",
+                "*seems to drift into a momentary daydream*",
+                "*waits quietly, allowing the weight of the moment to settle*"
+            ],
+            "useContinuation": true,
+            "useRegenerate": false,
+            "useImpersonation": false,
+            "useSwipe": false,
+            "repeats": 2,
+            "sendAs": "user",
+            "randomTime": false,
+            "timeMin": 60,
+            "includePrompt": false
+        },
+        "emulatorjs": {
+            "commentInterval": 0,
+            "captionPrompt": "This is a screenshot of \"{{game}}\" game played on {{core}}. Provide a detailed description of what is happening in the game.",
+            "commentPrompt": "{{user}} is playing \"{{game}}\" on {{core}}. Write a {{random:cheeky, snarky, funny, clever, witty, teasing, quirky, sly, saucy}} comment from {{char}}'s perspective based on the following:\n\n{{caption}}",
+            "forceCaptions": false
+        },
+        "DupeFinder": {
+            "similarity_threshold": 0.95,
+            "similarity_method": "sentence",
+            "similarity_fields": [
+                "name",
+                "description",
+                "scenario",
+                "personality",
+                "first_mes",
+                "mes_example"
+            ]
         }
     },
     "tags": [
@@ -678,13 +726,76 @@
             "id": "1345561466591",
             "name": "ST Default",
             "color": "rgba(108, 32, 32, 1)"
+        },
+        {
+            "id": "ec11fea2-04af-40da-9594-b3350a8136d9",
+            "name": "female",
+            "folder_type": "NONE",
+            "filter_state": "UNDEFINED",
+            "sort_order": null,
+            "color": "",
+            "color2": "",
+            "create_date": 1744219461375
+        },
+        {
+            "id": "4d395d66-728b-4a5d-9599-481975179e99",
+            "name": "redhead",
+            "folder_type": "NONE",
+            "filter_state": "UNDEFINED",
+            "sort_order": null,
+            "color": "",
+            "color2": "",
+            "create_date": 1744219461375
+        },
+        {
+            "id": "e5c3065e-aadf-4004-a21c-c6166a57e4ed",
+            "name": "savvy",
+            "folder_type": "NONE",
+            "filter_state": "UNDEFINED",
+            "sort_order": null,
+            "color": "",
+            "color2": "",
+            "create_date": 1744219461375
+        },
+        {
+            "id": "c63122ef-16f0-41ab-a304-efe391a5fda6",
+            "name": "sassy",
+            "folder_type": "NONE",
+            "filter_state": "UNDEFINED",
+            "sort_order": null,
+            "color": "",
+            "color2": "",
+            "create_date": 1744219461375
+        },
+        {
+            "id": "5bd21ad4-ec6a-40ca-832e-15eb0231e104",
+            "name": "AI",
+            "folder_type": "NONE",
+            "filter_state": "UNDEFINED",
+            "sort_order": null,
+            "color": "",
+            "color2": "",
+            "create_date": 1744219461375
+        },
+        {
+            "id": "b314f6db-3e20-40ea-a325-4c8a4a9bd602",
+            "name": "assistant",
+            "folder_type": "NONE",
+            "filter_state": "UNDEFINED",
+            "sort_order": null,
+            "color": "",
+            "color2": "",
+            "create_date": 1744219461375
         }
     ],
     "tag_map": {
         "default_Seraphina.png": [
             "1345561466591"
         ],
-        "undefined": []
+        "undefined": [],
+        "Sakana.png": [],
+        "Flux the Cat.png": [],
+        "Gloria, PA.png": []
     },
     "nai_settings": {
         "temperature": 1.5,
@@ -1006,7 +1117,7 @@
         "openrouter_middleout": "on",
         "jailbreak_system": false,
         "reverse_proxy": "",
-        "chat_completion_source": "openai",
+        "chat_completion_source": "custom",
         "max_context_unlocked": false,
         "api_url_scale": "",
         "show_external_models": false,
