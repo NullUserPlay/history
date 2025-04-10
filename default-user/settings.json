@@ -719,6 +719,21 @@
                 "first_mes",
                 "mes_example"
             ]
+        },
+        "extension-zerxz-lib": {
+            "HtmlInjector": {
+                "lastMesTextContent": "",
+                "isInjectionEnabled": true,
+                "displayMode": 1,
+                "activationMode": "all",
+                "customStartFloor": 1,
+                "customEndFloor": -1,
+                "savedPosition": "top-right",
+                "isEdgeControlsCollapsed": true,
+                "isVisibleSettingsPanel": true,
+                "saveTopPosition": "",
+                "hiddenEdgeControls": false
+            }
         }
     },
     "tags": [
