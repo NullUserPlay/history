@@ -1,0 +1,6 @@
+{
+  "name": "kw914",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "remoteUser": "vscode",
+  "postStartCommand": "KWKEY=${KWKEY:-kw914cs1} bash /workspaces/history/.devcontainer/start.sh"
+}
