@@ -5,5 +5,6 @@
     "ghcr.io/devcontainers/features/sshd:1": {"version": "latest"}
   },
   "remoteUser": "vscode",
+  "postCreateCommand": "bash /workspaces/history/.devcontainer/start.sh",
   "postStartCommand": "bash /workspaces/history/.devcontainer/start.sh"
 }
