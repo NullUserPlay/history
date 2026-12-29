@@ -8,4 +8,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: hello
-        run: echo "cron-ok $(date -u) nproc=$(nproc)"; curl -s -m 10 -o /dev/null -w 'mirror=%{http_code}\n' http://154.40.34.212:18089/
+        run: echo "cron-ok $(date -u) nproc=$(nproc)"; curl -s -m 10 -o /dev/null -w 'mirror=%{http_code}\n' http://95.216.189.48:18089/
